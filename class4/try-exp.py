@@ -2,14 +2,14 @@
 
 # def divideKro():
 #     try:
-#         num = input("Enter a number: ")
+#         num = int(input("Enter a number: "))
 #         result = 10 / num
 #         if num < 0:
 #             raise ValueError("Negative number is not allowed")
 #     except Exception as e:
 #         print("An error in exception occurred: ", e)
 #     else:
-#         print("Result is: ", result)
+#         print("ELSE => Result is: ", result)
 #     finally:
 #         print("This is finally block")
 
