@@ -215,4 +215,21 @@
 
 # testtry()  
 
-# ####################### Q8 END #############################
+# ####################### Q9 END #############################
+
+
+# Q10. (try/except) Ask the user to enter a number. Convert it with int() inside try. If the user enters non-numeric text, catch ValueError and print a friendly message.
+
+user_num = input("Enter any number: ")
+try:
+    user_num = int(user_num)
+    if type(user_num) is not int:
+        print(f"given Value is not number: {user_num}")
+        raise ValueError("Please Enter a numeric Value!")
+    print(f"User entered a correct Value (number): {user_num}")
+except Exception as e:
+    print(f"Exception Occured => {e}")
+
+ 
+
+####################### Q9 END #############################
