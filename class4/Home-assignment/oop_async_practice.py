@@ -47,44 +47,46 @@
 #         ba.processWithdraw(int(entry))
 #         print(f"Transaction Sucessfull")
 #         print(f"Balance now: {ba.balance}")
+#         print("Now Trying -ve value manually: -100")
 #         askAgain = False
+#         ba.balance = -100
 #     except ValueError as e:
 #         print(f"Rejected: {e}")
 
 # ####################### Q2 END #############################
 
 
-# # Q3. (Property getter/setter) Make a class Temperature with a private \_celsius. Add @property celsius and a @setter that rejects values below -273.15 (absolute zero). Print the value using the getter.
-# class Temperature:
-#     def __init__(self, celtemp):
-#         self._celsius = celtemp
+# Q3. (Property getter/setter) Make a class Temperature with a private \_celsius. Add @property celsius and a @setter that rejects values below -273.15 (absolute zero). Print the value using the getter.
+class Temperature:
+    def __init__(self, celtemp):
+        self._celsius = celtemp
 
-#     @property
-#     def temp(self):
-#         return self._celsius
+    @property
+    def celsius(self):
+        return self._celsius
 
-#     @temp.setter
-#     def temp(self, tempSet):
-#         if tempSet < -273.15:
-#             raise ValueError("Value cannot be less than -273.15 (absolute zero)")
-#         self._celsius = tempSet
+    @celsius.setter
+    def celsius(self, tempSet):
+        if tempSet < -273.15:
+            raise ValueError("Value cannot be less than -273.15 (absolute zero)")
+        self._celsius = tempSet
 
-# tempObj = Temperature(100)
-# askAgain = True
+tempObj = Temperature(100)
+askAgain = True
 
-# while askAgain == True:
-#     print(f"Temperature Now: {tempObj.temp}")
-#     user_temp = input("Enter Temperature to set (or STOP): ")
-#     if user_temp.lower() == "stop":
-#         break
-#     try:
-#         tempObj.temp = int(user_temp) # typecast or this happen: Rejected:  '<' not supported between instances of 'str' and 'float'
-#         print(f"temp Now: {tempObj.temp}")
-#         askAgain = False
-#     except Exception as e:
-#         print("Rejected: ", e)
+while askAgain == True:
+    print(f"Temperature Now: {tempObj.celsius}")
+    user_temp = input("Enter Temperature to set (or STOP): ")
+    if user_temp.lower() == "stop":
+        break
+    try:
+        tempObj.celsius = float(user_temp) # typecast or this happen: Rejected:  '<' not supported between instances of 'str' and 'float'
+        print(f"temp Now: {tempObj.celsius}")
+        askAgain = False
+    except ValueError as e:
+        print("Rejected: ", e)
 
-# ####################### Q3 END #############################
+####################### Q3 END #############################
 
 
 # # Q4. (@staticmethod) Make a class MathHelper with a static method is_even(n) that returns True for even numbers. Call it without creating an object.
@@ -94,11 +96,13 @@
 #     def is_even(n):
 #         if n % 2 == 0:
 #             print(f"Number {n} is EVEN")
+#             return True
 #         else:
 #             print(f"Number {n} is ODD")
+#             return False
 
 # user_num = int(input("Enter a number: "))
-# MathHelper.is_even(user_num)
+# print(MathHelper.is_even(user_num))
 
 # ####################### Q4 END #############################
 
@@ -196,40 +200,77 @@
 # def testtry():
 #     try:
 #         user_num = int(input("Enter a Number: "))
-#         if user_num == 0:
-#             print(f"user entered zero: {user_num}")
-#             raise ZeroDivisionError("NOT devisible by zero")
-        
 #         result = 10 / user_num
-#         if result < 0:
-#             raise ValueError("-ve numbers are not allowed")
+#         '''NOT OPTIMISED logic'''
+#         # if user_num == 0:
+#         #     print(f"user entered zero: {user_num}")
+#         #     raise ZeroDivisionError("NOT devisible by zero")
         
+#         # result = 10 / user_num
+#         # if result < 0:
+#         #     raise ValueError("-ve numbers are not allowed")
+#     except ZeroDivisionError:
+#         print("Cannot divide by zero")
+#     except ValueError:
+#         print("Please enter a number")
+
 #     except Exception as e:
 #         print(f"Exception: {e}")
 
 #     else:
 #         print(f"try ELSE => {result}")
-        
+    
 #     finally:
-#         print("DONE!")
+#         print("Done")
 
 # testtry()  
 
 # ####################### Q9 END #############################
 
 
-# Q10. (try/except) Ask the user to enter a number. Convert it with int() inside try. If the user enters non-numeric text, catch ValueError and print a friendly message.
+# # Q10. (try/except) Ask the user to enter a number. Convert it with int() inside try. If the user enters non-numeric text, catch ValueError and print a friendly message.
 
-user_num = input("Enter any number: ")
-try:
-    user_num = int(user_num)
-    if type(user_num) is not int:
-        print(f"given Value is not number: {user_num}")
-        raise ValueError("Please Enter a numeric Value!")
-    print(f"User entered a correct Value (number): {user_num}")
-except Exception as e:
-    print(f"Exception Occured => {e}")
+# user_num = input("Enter any number: ")
+# try:
+#     user_num = int(user_num)
+#     print(f"User entered a correct Value (number): {user_num}")
+# except ValueError as e:
+#     print(f"Please enter a numeric value. Error => {e}")
 
- 
+# ####################### Q10 END #############################
 
-####################### Q9 END #############################
+
+# # Q11. (async/await) Write an async function countdown() that prints 3, 2, 1 (each after await asyncio.sleep(1)), then "Liftoff!". Run it with asyncio.run().
+# import asyncio
+
+# async def countdown():
+#     for num in range(3, 0, -1):
+#         print(num)
+#         await asyncio.sleep(1)
+#     print("Liftoff!")
+# asyncio.run(countdown())
+
+# ####################### Q11 END #############################
+
+
+# # Q12. (asyncio.gather) Write two async functions task_a() and task_b() that each sleep 1 second and print a message. Run both at the same time with asyncio.gather() inside asyncio.run().
+
+# import asyncio
+
+# async def task_a():
+#     print("Task a started")
+#     await asyncio.sleep(1)
+#     print("Task A Finished")
+
+# async def task_b():
+#     print("Task B started")
+#     await asyncio.sleep(1)
+#     print("Task B Finished")
+
+# async def main():
+#     await asyncio.gather(task_a(), task_b())
+
+# asyncio.run(main())
+
+
+# ####################### Q12 END #############################
