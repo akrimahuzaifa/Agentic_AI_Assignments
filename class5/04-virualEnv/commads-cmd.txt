@@ -1,0 +1,14 @@
+Activate env1 in Command Prompt:
+env1\Scripts\activate.bat
+
+Activate env1 in PowerShell:
+.\env1\Scripts\Activate.ps1
+
+Install packages from env1.txt:
+pip install -r env1.txt
+
+Save installed packages to env1.txt:
+pip freeze > env1.txt
+
+Exit/deactivate env1 (works in either shell):
+deactivate
