@@ -64,7 +64,7 @@ lis2 = [4,5,6]
 result = list(zip(lis1, lis2))
 print(result)
 
-paired = 
+#paired = 
 
 a,b = list(zip(*result))
 print(a,b)
